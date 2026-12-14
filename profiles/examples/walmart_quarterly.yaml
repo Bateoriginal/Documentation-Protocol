@@ -1,0 +1,29 @@
+customer_id: walmart
+product_id: total_quarterly
+display_name: Walmart (Total Quarterly Revenue)
+sector_tags: [mass_retail, grocery_essentials, discount]
+frequency: Q
+structural_breaks: ["2008-10-31", "2020-04-30", "2022-04-30"]
+notes: "Example SEC EDGAR quarterly profile. Fiscal quarters end Jan/Apr/Jul/Oct."
+
+data_source:
+  adapter: sec_csv
+  path: data/targets/walmart_quarterly.csv
+  date_col: period_end
+  value_col: revenue_usd
+
+macro_source:
+  path: data/macro/all_macro_indicators.csv
+  date_col: date
+  aggregation: mean
+
+default_config:
+  feature_selection: rfe
+  target_features: 15
+  pca_strategy: static
+  n_pca_components: 3
+  n_states: 2
+  covariance_type: diag
+  n_iter: 200
+  forecast_horizon: 1
+  forecaster_type: logistic

@@ -1,0 +1,50 @@
+# Documentation Protocol — Global Capability Contract & Search Space
+# Defines the tunable parameter bounds and hard validity constraints shared across customers.
+
+version: "0.1"
+
+search_space:
+  feature_selection:
+    type: choice
+    choices: [rfe, all]
+  target_features:
+    type: int
+    min: 5
+    max: 30
+  pca_strategy:
+    type: choice
+    choices: [none, static, r2]
+  n_pca_components:
+    type: int
+    min: 2
+    max: 6
+  n_states:
+    type: int
+    min: 2
+    max: 4
+  covariance_type:
+    type: choice
+    choices: [diag, spherical, tied, full]
+  forecaster_type:
+    type: choice
+    choices: [logistic, random_forest, regime_mean]
+  forecast_horizon:
+    type: int
+    min: 1
+    max: 4
+
+hard_constraints:
+  min_regimes_used: 2
+  min_obs_per_regime: 3
+  min_train_observations: 16
+
+reward_weights:
+  oos_directional_accuracy: 0.40
+  oos_f1: 0.20
+  regime_fstat: 0.20
+  regime_stability: 0.10
+  log_likelihood: 0.10
+
+stopping_rules:
+  reward_threshold: 0.80
+  max_iterations: 8
