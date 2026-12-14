@@ -1,0 +1,27 @@
+customer_id: costco
+product_id: total_quarterly
+display_name: Costco (Total Quarterly Revenue)
+sector_tags: [warehouse_club, grocery_essentials, membership_retail]
+frequency: Q
+structural_breaks: ["2020-05-31", "2022-05-31"]
+notes: "Example warehouse club quarterly profile."
+
+data_source:
+  adapter: wolfram_csv
+  path: data/targets/costco_quarterly.csv
+
+macro_source:
+  path: data/macro/all_macro_indicators.csv
+  date_col: date
+  aggregation: mean
+
+default_config:
+  feature_selection: rfe
+  target_features: 15
+  pca_strategy: static
+  n_pca_components: 3
+  n_states: 2
+  covariance_type: diag
+  n_iter: 200
+  forecast_horizon: 1
+  forecaster_type: logistic

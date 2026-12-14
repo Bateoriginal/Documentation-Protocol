@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "documentation-protocol"
+version = "0.1.0"
+description = "Frequency-agnostic macroeconomic regime detection, walk-forward forecasting, and transferable tuning protocol."
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "numpy>=1.24",
+    "pandas>=2.0",
+    "scikit-learn>=1.3",
+    "hmmlearn>=0.3",
+    "scipy>=1.10",
+    "pydantic>=2.0",
+    "pyyaml>=6.0",
+    "typer>=0.9",
+    "openpyxl>=3.1",
+    "requests>=2.31",
+    "python-dotenv>=1.0",
+]
+
+[project.optional-dependencies]
+agent = [
+    "langgraph>=0.2",
+    "langchain>=0.3",
+    "langchain-ollama>=0.2",
+    "langchain-openai>=0.2",
+    "langchain-anthropic>=0.2",
+    "langchain-google-genai>=2.0",
+]
+dev = [
+    "pytest>=7.4",
+    "matplotlib>=3.7",
+    "seaborn>=0.12",
+]
+
+[project.scripts]
+docproto = "documentation_protocol.cli:app"
+doc-protocol = "documentation_protocol.cli:app"
+
+[tool.setuptools.packages.find]
+where = ["src"]

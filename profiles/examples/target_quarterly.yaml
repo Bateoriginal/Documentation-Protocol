@@ -1,0 +1,27 @@
+customer_id: target
+product_id: total_quarterly
+display_name: Target (Total Quarterly Revenue)
+sector_tags: [mass_retail, discretionary, general_merchandise]
+frequency: Q
+structural_breaks: ["2020-04-30", "2022-04-30"]
+notes: "Example quarterly retail profile."
+
+data_source:
+  adapter: wolfram_csv
+  path: data/targets/target_quarterly.csv
+
+macro_source:
+  path: data/macro/all_macro_indicators.csv
+  date_col: date
+  aggregation: mean
+
+default_config:
+  feature_selection: rfe
+  target_features: 15
+  pca_strategy: static
+  n_pca_components: 3
+  n_states: 2
+  covariance_type: diag
+  n_iter: 200
+  forecast_horizon: 1
+  forecaster_type: logistic
